@@ -1,5 +1,5 @@
 #!/bin/bash
-# 构建 KuroCalc.app（Universal：arm64 + x86_64），并打包成 zip 用于 Release 附件。
+# 构建 KuroCalc.app（Universal：arm64 + x86_64），并打包成 DMG 用于 Release 附件。
 # 用法：./build.sh
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -19,11 +19,15 @@ fi
 # ad-hoc 签名（没有 Developer ID 证书时的做法）
 codesign --force --deep --sign - "$APP" >/dev/null 2>&1 || true
 
-# 发布用压缩包（保留 .app 包结构，解压后双击即可运行，无需安装）
-ZIP="dist/KuroCalc-macOS.zip"
-rm -f "$ZIP"
-ditto -c -k --keepParent "$APP" "$ZIP"
+# DMG 磁盘映像：双击挂载后直接双击 app 运行，无需安装
+DMG="dist/KuroCalc.dmg"
+rm -f "$DMG"
+STAGE="$(mktemp -d)"
+cp -R "$APP" "$STAGE/KuroCalc.app"
+ln -s /Applications "$STAGE/Applications"
+hdiutil create -quiet -volname "KuroCalc" -srcfolder "$STAGE" -ov -format UDZO "$DMG"
+rm -rf "$STAGE"
 
 echo "built: $APP"
-echo "zip:   $ZIP"
+echo "dmg:   $DMG"
 echo "run:   open \"$APP\""
