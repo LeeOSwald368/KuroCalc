@@ -7,7 +7,7 @@
 
 ## 下载使用
 
-在 [Releases](../../releases/latest) 下载 `KuroCalc-macOS.zip`，解压得到 `KuroCalc.app`，拖到「应用程序」或任意位置双击运行即可（**无需安装**）。
+在 [Releases](https://github.com/LeeOSwald368/KuroCalc/releases/latest) 下载 `KuroCalc-macOS.zip`，解压得到 `KuroCalc.app`，拖到「应用程序」或任意位置双击运行即可（**无需安装**）。
 
 - 支持 macOS 15 及以上，Universal 二进制（Apple Silicon / Intel 通用）
 - 应用是 ad-hoc 签名的，首次打开如果提示「无法验证开发者」，请**右键 → 打开**（或终端执行 `xattr -dr com.apple.quarantine KuroCalc.app`）
